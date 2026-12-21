@@ -1,0 +1,31 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "wyspa:gui/guide.png",
+      "ascent": 13,
+      "height": 127,
+      "chars": [
+        "b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "wyspa:gui/space.png",
+      "ascent": -32768,
+      "height": -10,
+      "chars": [
+        "-"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "wyspa:gui/space.png",
+      "ascent": -32768,
+      "height": -170,
+      "chars": [
+        "="
+      ]
+    }
+  ]
+}
