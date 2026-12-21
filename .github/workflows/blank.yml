@@ -1,0 +1,38 @@
+
+name: Auto Release ZIP
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Create Java zip
+        run: zip -r lssmp_rp.zip ./* -x "*.DS_Store"
+
+      - name: Convert to Bedrock (GeyserMC Thunder)
+        run: |
+          curl -fsSL -o Thunder.jar https://download.geysermc.org/v2/projects/thunder/versions/latest/builds/latest/downloads/thunder
+          java -jar Thunder.jar nogui --input lssmp_rp.zip --output lssmp_rp.mcpack
+          ls -la lssmp_rp.mcpack
+
+      - name: Create / update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest
+          files: |
+            lssmp_rp.zip
+            lssmp_rp.mcpack
