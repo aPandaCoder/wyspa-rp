@@ -2,11 +2,11 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "wyspa:plus.png",
-      "ascent": 24,
-      "height": 32,
+      "file": "wyspa:font/plus.png",
+      "ascent": 16,
+      "height": 16,
       "chars": [
-        "\uE001"
+        "A"
       ]
     }
   ]
