@@ -1,5 +1,5 @@
 
-name: Auto Release ZIP
+name: Auto Release Packs
 
 on:
   push:
@@ -22,11 +22,11 @@ jobs:
       - name: Create Java zip
         run: zip -r wyspa-rp.zip ./* -x "*.DS_Store"
 
-      - name: Convert to Bedrock (GeyserMC Thunder)
-        run: |
-          curl -fsSL -o Thunder.jar https://download.geysermc.org/v2/projects/thunder/versions/latest/builds/latest/downloads/thunder
-          java -jar Thunder.jar nogui --input wyspa-rp.zip --output wyspa-rp.mcpack
-          ls -la wyspa-rp.mcpack
+#      - name: Convert to Bedrock (GeyserMC Thunder)
+#        run: |
+#          curl -fsSL -o Thunder.jar https://download.geysermc.org/v2/projects/thunder/versions/latest/builds/latest/downloads/thunder
+#          java -jar Thunder.jar nogui --input wyspa-rp.zip --output wyspa-rp.mcpack
+#          ls -la wyspa-rp.mcpack
 
       - name: Create / update release
         uses: softprops/action-gh-release@v2
@@ -35,4 +35,4 @@ jobs:
           name: Latest
           files: |
             wyspa-rp.zip
-            wyspa-rp.mcpack
+#            wyspa-rp.mcpack
